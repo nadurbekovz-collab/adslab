@@ -1,6 +1,6 @@
 'use strict';
 (() => {
-  const ACCENT = '#FF6B1A';
+  const ACCENT = '#F0431E';
   const app = document.getElementById('app');
   const printBox = document.getElementById('print');
 
@@ -15,7 +15,7 @@
   const S = {
     user: savedUser && DEMO.clients[savedUser] ? savedUser : null,
     project: store.get('project', null),
-    tab: 'home', period: '30', adsView: 'cab', sortBy: 'sales', lf: 'all',
+    tab: 'home', period: '30', adsView: 'cab', sortBy: 'sales',
     rp: '7', fmt: 'pdf', parts: { ads: true, cre: true, crm: false, e2e: true, team: false }, built: false,
     push: store.get('push', false), tg: store.get('tg', true),
     sheet: null, installHidden: store.get('installHidden', false), loginError: ''
@@ -127,13 +127,12 @@
   }
 
   // ---------- маленькие компоненты ----------
-  const LOGO = (size) => `<svg width="${size}" height="${size}" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="${ACCENT}"/><path d="M12.6 7h6.8M14 7v6.2L9.3 22.4A2.3 2.3 0 0 0 11.3 26h9.4a2.3 2.3 0 0 0 2-3.6L18 13.2V7" fill="none" stroke="#0A0A0A" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.4 20.4h9.2" stroke="#0A0A0A" stroke-width="2.3" stroke-linecap="round"/></svg>`;
-  const WORDMARK = '<span class="wordmark">Ads<span>LAB</span></span>';
+  const APP_ICON = (size) => `<img class="app-ico" src="icons/icon.svg" width="${size}" height="${size}" alt="">`;
   const I = {
     chev: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
     bell: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>',
     warn: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${ACCENT}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>`,
-    play: '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="#0A0A0A"/></svg>',
+    play: '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="#110F0D"/></svg>',
     img: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="${ACCENT}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>`,
     down: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
     close: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
@@ -176,7 +175,7 @@
     const c = DEMO.clients[S.user];
     const P = DEMO.projects[S.project];
     return `<header class="top">
-      <div class="brand">${LOGO(30)}${WORDMARK}</div>
+      <div class="brand"><img class="logo-h" src="icons/logo-header.svg" alt="AdsLAB" width="128" height="28"></div>
       <div class="top-actions">
         <button class="btn-chip" data-action="sheet" data-value="projects" aria-label="Выбрать ЖК, сейчас ${esc(P.name)}"><span class="ell">${esc(P.name)}</span>${c.projects.length > 1 ? I.chev : ''}</button>
         <button class="icon-btn" data-action="sheet" data-value="alerts" aria-label="Уведомления">${I.bell}<span class="dot"></span></button>
@@ -192,7 +191,7 @@
 
   function installCard() {
     if (S.installHidden || isStandalone()) return '';
-    return `<section class="card install"><div>${LOGO(40)}</div><div class="grow"><div class="card-title">Установите AdsLAB на телефон</div><div class="small muted">Приложение откроется с экрана «Домой», как обычное.</div></div>
+    return `<section class="card install"><div>${APP_ICON(40)}</div><div class="grow"><div class="card-title">Установите AdsLAB на телефон</div><div class="small muted">Приложение откроется с экрана «Домой», как обычное.</div></div>
       <div class="install-actions"><button class="btn btn-accent sm" data-action="install">Как?</button><button class="icon-btn ghost" data-action="hideInstall" aria-label="Скрыть">${I.close}</button></div></section>`;
   }
 
@@ -202,7 +201,7 @@
     const steps = [['Лиды', t.leads], ['Квалифицированные', t.qual], ['Встречи', t.meet], ['Брони', t.book], ['Продажи', t.sales]];
     const fw = [100, 86, 72, 58, 46];
     const funnel = steps.map(([name, n], i) => `${i ? `<div class="conv">↓ ${steps[i - 1][1] ? Math.round(n / steps[i - 1][1] * 100) : 0}% переходят дальше</div>` : ''}<div class="fstep s${i}" style="width:${fw[i]}%"><span>${name}</span><b>${num(n)}</b></div>`).join('');
-    const pc = [ACCENT, '#F4F4F4', '#8C8C8C', '#4A4A4A'];
+    const pc = [ACCENT, '#F5F3F1', '#8C8C8C', '#4A4A4A'];
     const place = M.D.place;
     return `${installCard()}
     <section class="hero">
@@ -265,21 +264,16 @@
       <div class="meter lg"><div style="width:${b.pct}%"></div></div>
       <div class="small muted2">Осталось ${usd(b.left)} · ${b.left > perDay ? 'хватит примерно на ' + b.daysLeft + ' ' + plural(b.daysLeft, 'день', 'дня', 'дней') : 'хватит меньше чем на день, пополните бюджет'}</div></section>
     <div class="grid2">${metrics.map(([l, v, d]) => `<section class="tile sm"><div class="label">${l}</div><div class="row-between end"><span class="tile-v md">${v}</span>${chip(d)}</div></section>`).join('')}</div>
-    ${bars(M.spendD, M.week, '#F4F4F4', (v) => '$' + Math.round(v), 'Расход по дням')}
+    ${bars(M.spendD, M.week, '#F5F3F1', (v) => '$' + Math.round(v), 'Расход по дням')}
     <section class="card"><h2 class="card-title">Кампании</h2>
       <table class="t"><thead><tr><th scope="col" style="width:46%">Кампания</th><th scope="col" class="r" style="width:18%">Расход</th><th scope="col" class="r" style="width:14%">Лиды</th><th scope="col" class="r" style="width:22%">Цена лида</th></tr></thead>
       <tbody>${M.camps.map((c) => `<tr><th scope="row"><span class="camp"><span class="cdot ${c.active ? 'on' : ''}"></span>${esc(c.name)}</span></th><td class="r">${usd(c.sp)}</td><td class="r">${num(c.ld)}</td><td class="r b">${usd2(c.sp / c.ld)}</td></tr>`).join('')}</tbody></table>
     </section>`;
   }
 
-  const ST = {
-    'Новый': 'st-new', 'В работе': 'st-new', 'Не дозвонились': 'st-miss', 'Квалифицирован': 'st-qual',
-    'Встреча': 'st-meet', 'Бронь': 'st-book', 'Продажа': 'st-deal'
-  };
   function crm(M) {
     const t = M.t, mx = Math.max(...M.stages.map((s) => s[1]));
-    const barCol = { 'Не дозвонились': '#FF8F8F', 'Нецелевой': '#4A4A4A', 'Новый': '#F4F4F4', 'В работе': '#8C8C8C' };
-    const leads = M.P.leadsList.filter((l) => S.lf === 'all' || l[6] === S.lf);
+    const barCol = { 'Не дозвонились': '#FF8F8F', 'Нецелевой': '#4A4A4A', 'Новый': '#F5F3F1', 'В работе': '#8C8C8C' };
     return `<div class="grid3">
       <section class="tile xs"><div class="label">Лидов</div><div class="tile-v md">${num(t.leads)}</div></section>
       <section class="tile xs"><div class="label">Квал.</div><div class="tile-v md accent">${num(t.qual)}</div></section>
@@ -291,11 +285,7 @@
     <section class="card"><h2 class="card-title">Менеджеры</h2>
       <table class="t"><thead><tr><th scope="col" style="width:28%">Менеджер</th><th scope="col" class="r" style="width:16%">Лиды</th><th scope="col" class="r" style="width:20%">Ответ</th><th scope="col" class="r" style="width:18%">Встречи</th><th scope="col" class="r" style="width:18%">Продажи</th></tr></thead>
       <tbody>${M.team.map((m) => `<tr><th scope="row">${esc(m.name)}</th><td class="r">${m.ld}</td><td class="r"><span class="${m.resp > 30 ? 'bad' : ''}">${m.resp} мин</span></td><td class="r">${m.meet}</td><td class="r b">${m.sales}</td></tr>`).join('')}</tbody></table>
-    </section>
-    <div class="pills">${[['all', 'Все'], ['new', 'Новые'], ['hot', 'Горячие'], ['miss', 'Недозвоны'], ['deal', 'Продажи']].map(([k, l]) => pill(l, S.lf === k, 'lf', k)).join('')}</div>
-    ${leads.length ? leads.map(([name, when, src, flat, mgr, status]) => `<section class="card lead">
-      <div class="row-between start"><div><div class="lead-n">${esc(name)}</div><div class="small muted">${esc(when)} · ${esc(src)}</div></div><span class="st ${ST[status.split(' ')[0]] || 'st-new'}">${esc(status)}</span></div>
-      <div class="small muted2 lead-meta"><span>${esc(flat)}</span><span>Менеджер: ${mgr ? esc(mgr) : 'не назначен'}</span></div></section>`).join('') : '<p class="empty">В этой группе пока нет лидов.</p>'}`;
+    </section>`;
   }
 
   function e2e(M) {
@@ -349,7 +339,7 @@
     </section>` : ''}
     <section class="card stack"><h2 class="card-title">Еженедельный отчёт</h2><div class="small muted">Каждый понедельник в 10:00</div>
       ${[['push', 'Push-уведомление', S.push], ['tg', 'Дублировать в Telegram', S.tg]].map(([k, l, on]) => `<button class="toggle" role="switch" aria-checked="${on}" data-action="toggle" data-value="${k}"><span>${l}</span><span class="sw-track${on ? ' on' : ''}"><span></span></span></button>`).join('')}
-      <div class="notif">${LOGO(30)}<div><div class="small b">AdsLAB · сейчас</div><div class="small muted2">${esc(weeklyText(W))}</div></div></div>
+      <div class="notif">${APP_ICON(30)}<div><div class="small b">AdsLAB · сейчас</div><div class="small muted2">${esc(weeklyText(W))}</div></div></div>
       <button class="btn btn-dark" data-action="testPush">Прислать пример уведомления</button>
     </section>
     <section class="card stack"><h2 class="card-title">Архив</h2>
@@ -362,13 +352,14 @@
     const R = model(S.project, S.rp), t = R.t, P = DEMO.projects[S.project];
     const rows = reportRows(R);
     const kpi = [['Расход', usd(t.spend)], ['Лиды', num(t.leads)], ['Цена лида', usd2(t.cpl)], ['Продажи', String(t.sales)], ['Выручка', tys(t.revenue)], ['Цена сделки', money(t.cps)]];
-    printBox.innerHTML = `<div class="p-head">${LOGO(36)}<div><div class="p-brand">AdsLAB</div><div>${esc(DEMO.clients[S.user].company)} · ${esc(P.name)}</div></div></div>
+    printBox.innerHTML = `<div class="p-head"><img src="icons/logo-full-dark.svg" alt="AdsLAB" class="p-logo"><div>${esc(DEMO.clients[S.user].company)} · ${esc(P.name)}</div></div>
       <h1>Отчёт за ${esc(R.range)}</h1><p class="p-note">Демо-данные: цифры вымышленные.</p>
       <div class="p-kpi">${kpi.map(([l, v]) => `<div><span>${l}</span><b>${v}</b></div>`).join('')}</div>
       ${rows.map(([n, x]) => `<h2>${n}</h2><p>${esc(x)}</p>`).join('')}
       ${S.parts.cre || S.parts.e2e ? `<h2>Цифры по креативам</h2><table><thead><tr><th>Креатив</th><th>Расход</th><th>Лиды</th><th>Цена лида</th><th>Встречи</th><th>Продажи</th></tr></thead><tbody>${R.cre.map((c) => `<tr><td>${esc(c.name)}</td><td>${usd(c.sp)}</td><td>${c.ld}</td><td>${c.cpl ? usd2(c.cpl) : '—'}</td><td>${c.m}</td><td>${c.sl}</td></tr>`).join('')}</tbody></table>` : ''}
       ${S.parts.e2e ? `<h2>Вывод AdsLAB</h2><p>${esc(R.insight)}</p><p>${esc(R.advice)}</p>` : ''}`;
-    window.print();
+    const img = printBox.querySelector('img');
+    (img && img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(() => window.print());
   }
 
   function csvReport() {
@@ -429,7 +420,7 @@
   // ---------- вход ----------
   function login() {
     return `<main class="login">
-      <div class="brand lg">${LOGO(46)}${WORDMARK}</div>
+      <img class="logo-full" src="icons/logo-full.svg" alt="AdsLAB — партнёр застройщиков по маркетингу" width="280" height="61">
       <div class="login-copy"><h1 class="h-hero">Реклама, лиды и&nbsp;продажи<br><span class="accent">в одном месте</span></h1>
         <p class="muted">Кабинет клиента AdsLAB. Данные из Meta, CRM и отдела продаж собираются автоматически.</p></div>
       <form class="login-form" data-form="login" novalidate>
@@ -498,7 +489,6 @@
       case 'adsView': go({ adsView: v }); break;
       case 'creatives': go({ tab: 'ads', adsView: 'cre' }, true); break;
       case 'sort': go({ sortBy: v }); break;
-      case 'lf': go({ lf: v }); break;
       case 'rp': go({ rp: v }); break;
       case 'fmt': go({ fmt: v }); break;
       case 'part': go({ parts: { ...S.parts, [v]: !S.parts[v] } }); break;

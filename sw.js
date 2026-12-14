@@ -1,5 +1,5 @@
 // Офлайн-кэш AdsLAB. При каждом обновлении приложения меняйте VERSION.
-const VERSION = 'adslab-v1';
+const VERSION = 'adslab-v2';
 const ASSETS = [
   "./",
   "index.html",
@@ -9,10 +9,14 @@ const ASSETS = [
   "manifest.webmanifest",
   "icons/apple-touch-icon.png",
   "icons/favicon-32.png",
+  "icons/favicon.svg",
   "icons/icon-192.png",
   "icons/icon-512.png",
   "icons/icon-maskable-512.png",
-  "icons/logo.svg",
+  "icons/icon.svg",
+  "icons/logo-full-dark.svg",
+  "icons/logo-full.svg",
+  "icons/logo-header.svg",
   "fonts/manrope-cyrillic-400-normal.woff2",
   "fonts/manrope-cyrillic-500-normal.woff2",
   "fonts/manrope-cyrillic-600-normal.woff2",
