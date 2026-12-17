@@ -1,5 +1,5 @@
 // Офлайн-кэш AdsLAB. При каждом обновлении приложения меняйте VERSION.
-const VERSION = 'adslab-v2';
+const VERSION = 'adslab-v3';
 const ASSETS = [
   "./",
   "index.html",

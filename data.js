@@ -143,7 +143,7 @@ const DEMO = (() => {
 
   return {
     RANGE,
-    projects: { primer, park, city },
+    projects: { primer, park, city, adslab: { id: 'adslab', name: 'AdsLAB · своя воронка', live: true } },
     // Демо-доступы. Проверка только в браузере: настоящая авторизация появится в рабочей версии.
     clients: {
       'demo-stroy': { password: 'demo2026', company: 'Пример Строй', projects: ['primer'] },

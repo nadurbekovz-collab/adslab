@@ -11,6 +11,15 @@
     del(k) { try { localStorage.removeItem('adslab:' + k); } catch (e) { /* хранилище недоступно */ } }
   };
 
+  // ---------- настоящий вход (Supabase Auth) ----------
+  const SUPA = 'https://bdzsubafvmimobjfrfhu.supabase.co';
+  const API = SUPA + '/functions/v1';
+  // Публичный ключ проекта: он и должен быть в приложении. Данные защищает вход по паролю на сервере.
+  const ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJkenN1YmFmdm1pbW9iamZyZmh1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0MjAwNTUsImV4cCI6MjExMjk5NjA1NX0.E5c7dda_RrIcHAIDQDgf8lIGCAc9QdBzKC3sbsb0FFw';
+  const liveClient = (email, company) => { DEMO.clients[email] = { company: company || 'AdsLAB', projects: ['adslab'], live: true }; };
+  const savedSession = store.get('session', null);
+  if (savedSession && savedSession.email) liveClient(savedSession.email, savedSession.company);
+
   const savedUser = store.get('user', null);
   const S = {
     user: savedUser && DEMO.clients[savedUser] ? savedUser : null,
@@ -185,7 +194,7 @@
 
   function pageHead(M) {
     const showPeriod = S.tab !== 'rep';
-    return `<div class="page-head"><div><h1 class="h1">${TITLES[S.tab]}</h1><div class="small muted">${S.tab === 'rep' ? 'Выгрузка, рассылка и архив' : esc(M.range) + ' · демо'}</div></div>
+    return `<div class="page-head"><div><h1 class="h1">${TITLES[S.tab]}</h1><div class="small muted">${S.tab === 'rep' ? 'Выгрузка, рассылка и архив' : esc(M.range) + (M.live ? ' · реальные данные' : ' · демо')}</div></div>
       ${showPeriod ? seg([['7', '7 дней'], ['30', '30 дней']], S.period, 'period') : ''}</div>`;
   }
 
@@ -396,6 +405,9 @@
       title = c.company;
       body = c.projects.map((id) => `<button class="sheet-item" data-action="project" data-value="${id}"><span>${esc(DEMO.projects[id].name)}</span>${id === S.project ? I.check : ''}</button>`).join('') +
         `<button class="sheet-item danger" data-action="logout"><span>Выйти из кабинета</span></button>`;
+    } else if (S.sheet === 'alerts' && isLive()) {
+      title = 'Уведомления';
+      body = '<div class="sheet-note"><div>Уведомления по реальным данным включим вместе с подключением рекламы.</div></div>';
     } else if (S.sheet === 'alerts') {
       const M = model(S.project, '30'), W = model(S.project, '7');
       title = 'Уведомления';
@@ -424,10 +436,10 @@
       <div class="login-copy"><h1 class="h-hero">Реклама, лиды и&nbsp;продажи<br><span class="accent">в одном месте</span></h1>
         <p class="muted">Кабинет клиента AdsLAB. Данные из Meta, CRM и отдела продаж собираются автоматически.</p></div>
       <form class="login-form" data-form="login" novalidate>
-        <label for="login">Логин</label><input id="login" name="login" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="demo-stroy">
+        <label for="login">Логин или e-mail</label><input id="login" name="login" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="demo-stroy" value="${esc(S.loginName || '')}">
         <label for="pass">Пароль</label><input id="pass" name="pass" type="password" autocomplete="current-password" placeholder="••••••••">
         ${S.loginError ? `<div class="error" role="alert">${esc(S.loginError)}</div>` : ''}
-        <button class="btn btn-accent lg" type="submit">Войти</button>
+        <button class="btn btn-accent lg" type="submit"${S.loginBusy ? ' disabled' : ''}>${S.loginBusy ? 'Входим…' : 'Войти'}</button>
         <div class="demo-hint">Демо-доступы: <b>demo-stroy</b> или <b>demo-park</b>, пароль <b>demo2026</b>. Все данные вымышленные.</div>
         ${!isStandalone() ? '<button class="link center" type="button" data-action="install">Как установить на телефон</button>' : ''}
       </form>
@@ -435,13 +447,144 @@
   }
 
   // ---------- отрисовка ----------
+
+  // ---------- реальные данные (сервер Supabase) ----------
+
+  async function authRequest(grant, body) {
+    const r = await fetch(SUPA + '/auth/v1/token?grant_type=' + grant, {
+      method: 'POST', headers: { apikey: ANON, 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.access_token) throw new Error(r.status === 400 ? 'credentials' : 'network');
+    return d;
+  }
+  function saveSession(d, email, company) {
+    const ses = { email, company, access_token: d.access_token, refresh_token: d.refresh_token, expires_at: d.expires_at || Math.floor(Date.now() / 1000) + (d.expires_in || 3600) };
+    store.set('session', ses);
+    return ses;
+  }
+  async function accessToken() {
+    let ses = store.get('session', null);
+    if (!ses) throw new Error('auth');
+    if (ses.expires_at - Date.now() / 1000 < 60) {
+      const d = await authRequest('refresh_token', { refresh_token: ses.refresh_token }).catch(() => null);
+      if (!d) throw new Error('auth');
+      ses = saveSession(d, ses.email, ses.company);
+    }
+    return ses.access_token;
+  }
+  function signOut(msg) {
+    store.del('session'); store.del('user'); store.del('project');
+    Object.assign(LIVE, { key: null, data: null, error: '', loading: false });
+    go({ user: null, sheet: null, tab: 'home', built: false, loginError: msg || '' }, true);
+  }
+
+  const isLive = () => !!(DEMO.projects[S.project] && DEMO.projects[S.project].live);
+  const LIVE = { key: null, data: null, error: '', loading: false };
+  function loadLive() {
+    const key = S.project + ':' + S.period;
+    if (LIVE.key === key && (LIVE.data || LIVE.loading || LIVE.error)) return;
+    Object.assign(LIVE, { key, data: null, error: '', loading: true });
+    accessToken()
+      .then((tok) => fetch(API + '/crm-summary?client=' + encodeURIComponent(S.project) + '&days=' + S.period, { headers: { Authorization: 'Bearer ' + tok, apikey: ANON } }))
+      .then(async (r) => {
+        const d = await r.json().catch(() => ({}));
+        if (r.status === 401) throw new Error('auth');
+        if (r.status === 403) throw new Error('forbidden');
+        if (!d.ok) throw new Error('server');
+        if (LIVE.key === key) LIVE.data = d;
+      })
+      .catch((e) => {
+        if (e.message === 'auth') { signOut('Сессия закончилась. Войдите ещё раз.'); return; }
+        if (LIVE.key === key) LIVE.error = e.message === 'forbidden' ? 'У этой учётной записи нет доступа к кабинету. Напишите менеджеру AdsLAB.'
+          : navigator.onLine ? 'Сервер CRM не ответил. Попробуйте ещё раз через минуту.' : 'Нет интернета. Проверьте подключение.';
+      })
+      .finally(() => { if (LIVE.key === key && LIVE.loading) { LIVE.loading = false; render(); } });
+  }
+  const dmy = (iso) => { const [, m, d] = iso.split('-'); return `${+d}.${m}`; };
+  const liveRange = () => (LIVE.data ? `${dmy(LIVE.data.from)} – ${dmy(LIVE.data.to)}` : 'загрузка…');
+  function liveWait() {
+    if (LIVE.error) return `<section class="card stack"><h2 class="card-title">Данные не загрузились</h2><div class="small muted">${esc(LIVE.error)}</div><button class="btn btn-dark" data-action="reloadLive">Повторить</button></section>`;
+    return '<section class="card"><div class="small muted">Загружаем данные из CRM…</div></section>';
+  }
+  const metaSoon = (title, text) => `<section class="card stack"><h2 class="card-title">${title}</h2><div class="small muted">${text}</div></section>`;
+  const META_TEXT = 'Подключаем рекламный кабинет Meta. Как только доступ откроется, здесь появятся расходы, креативы и цена лида.';
+
+  function liveBars(D) {
+    const arr = D.by_day, n = arr.length, week = n <= 7;
+    const start = new Date(D.from + 'T00:00:00');
+    const marks = new Set([0, 7, 14, 21, n - 1]);
+    const lab = (i) => {
+      const d = new Date(start); d.setDate(d.getDate() + i);
+      return week ? DAYS[(d.getDay() + 6) % 7] : marks.has(i) ? d.getDate() + '.' + String(d.getMonth() + 1).padStart(2, '0') : '';
+    };
+    const mx = Math.max(1, ...arr), avg = sum(arr) / n, h = (v) => Math.round(v / mx * 100);
+    const avgTxt = avg >= 10 ? String(Math.round(avg)) : avg.toFixed(1).replace('.', ',');
+    const items = arr.map((v, i) => `<div class="bar">${week ? `<span class="bar-v">${v}</span>` : ''}<div class="bar-fill" style="height:${h(v)}px;background:${ACCENT}"></div>${lab(i) ? `<span class="bar-l">${lab(i)}</span>` : ''}</div>`).join('');
+    return `<section class="card"><div class="row-between"><h2 class="card-title">Лиды по дням</h2><span class="small muted">в среднем ${avgTxt} в день</span></div>
+      <div class="bars" style="gap:${week ? 8 : 3}px" role="img" aria-label="Лиды по дням: в среднем ${avgTxt} в день">${items}<div class="avg-line" style="bottom:${h(avg)}px"></div></div></section>`;
+  }
+
+  function liveHome() {
+    const D = LIVE.data;
+    if (!D) return installCard() + liveWait();
+    const T = D.totals, conv = T.leads ? Math.round(T.won / T.leads * 100) : 0, dW = T.won - T.prev_won;
+    return `${installCard()}
+    <section class="hero">
+      <div class="eyebrow">Продажи · ${esc(D.pipeline || 'CRM')}</div>
+      <div class="hero-main"><span class="hero-n">${T.won}</span><span class="hero-w">${salesWord(T.won)}</span><span class="hero-d">${dW > 0 ? '▲ ' + dW + ' к прошлому' : dW < 0 ? '▼ ' + -dW + ' к прошлому' : 'как в прошлом'}</span></div>
+      <div class="hero-grid">
+        <div><div class="hero-l">Сумма продаж</div><div class="hero-v">${T.revenue ? num(T.revenue) : '—'}</div></div>
+        <div><div class="hero-l">Конверсия</div><div class="hero-v">${conv}%</div></div>
+        <div><div class="hero-l">В работе</div><div class="hero-v">${num(T.open)}</div></div>
+      </div>
+    </section>
+    <div class="grid2">
+      <section class="tile"><div class="row-between"><span class="label">Лиды</span>${chip(delta(T.leads, T.prev_leads || null, true))}</div><div class="tile-v">${num(T.leads)}</div>${spark(D.by_day)}</section>
+      <section class="tile"><div class="row-between"><span class="label">Отказы</span></div><div class="tile-v">${num(T.lost)}</div><div class="small muted">${T.leads ? Math.round(T.lost / T.leads * 100) : 0}% от лидов</div><div class="meter"><div style="width:${T.leads ? Math.round(T.lost / T.leads * 100) : 0}%"></div></div></section>
+    </div>
+    ${liveBars(D)}
+    <section class="card alert"><div class="alert-head">${I.warn}<div><div class="card-title">${T.open} ${plural(T.open, 'лид', 'лида', 'лидов')} в работе</div><div class="small muted">Данные из amoCRM · обновлено ${new Date(D.generated_at).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}</div></div></div>
+      <button class="btn btn-dark" data-action="tab" data-value="crm">Открыть CRM</button></section>
+    ${metaSoon('Реклама', META_TEXT)}`;
+  }
+
+  function liveCrm() {
+    const D = LIVE.data;
+    if (!D) return liveWait();
+    const T = D.totals, mx = Math.max(1, ...D.stages.map((s) => s.count));
+    const col = { won: ACCENT, lost: '#4A4A4A', open: '#F5F3F1' };
+    return `<div class="grid3">
+      <section class="tile xs"><div class="label">Лидов</div><div class="tile-v md">${num(T.leads)}</div></section>
+      <section class="tile xs"><div class="label">В работе</div><div class="tile-v md">${num(T.open)}</div></section>
+      <section class="tile xs"><div class="label">Продажи</div><div class="tile-v md accent">${num(T.won)}</div></section>
+    </div>
+    <section class="card stack"><h2 class="card-title">Где сейчас лиды</h2><div class="small muted">${esc(D.pipeline || '')} · лиды, пришедшие за период</div>
+      ${D.stages.map((s) => `<div class="stage"><span class="muted2">${esc(s.name)}</span><div class="meter"><div style="width:${s.count ? Math.max(3, Math.round(s.count / mx * 100)) : 0}%;background:${col[s.kind]}"></div></div><b>${s.count}</b></div>`).join('')}
+    </section>
+    ${D.managers.length ? `<section class="card"><h2 class="card-title">Менеджеры</h2>
+      <table class="t"><thead><tr><th scope="col" style="width:40%">Менеджер</th><th scope="col" class="r" style="width:20%">Лиды</th><th scope="col" class="r" style="width:20%">Продажи</th><th scope="col" class="r" style="width:20%">Отказы</th></tr></thead>
+      <tbody>${D.managers.map((m) => `<tr><th scope="row">${esc(m.name)}</th><td class="r">${m.leads}</td><td class="r b">${m.won}</td><td class="r">${m.lost}</td></tr>`).join('')}</tbody></table></section>` : ''}`;
+  }
+
+  const navHtml = () => `<nav class="nav" aria-label="Разделы">${NAV.map(([k, l, ico]) => `<button class="${S.tab === k ? 'on' : ''}" ${S.tab === k ? 'aria-current="page"' : ''} data-action="tab" data-value="${k}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ico}</svg>${l}</button>`).join('')}</nav>`;
+
   function render() {
     if (!S.user) { app.innerHTML = login() + sheet(); return; }
+    if (isLive()) {
+      loadLive();
+      const screen = {
+        home: liveHome, crm: liveCrm,
+        ads: () => metaSoon('Реклама', META_TEXT),
+        e2e: () => metaSoon('Сквозная аналитика', 'Свяжем расходы на рекламу с продажами из CRM, как только подключится рекламный кабинет Meta.'),
+        rep: () => metaSoon('Отчёты', 'Отчёты по реальным данным появятся после подключения рекламного кабинета Meta.')
+      }[S.tab];
+      app.innerHTML = `${header()}<main class="main">${pageHead({ range: liveRange(), live: true })}${screen()}</main>${navHtml()}${sheet()}`;
+      return;
+    }
     const M = model(S.project, S.period);
     const screen = { home, ads, crm, e2e, rep: reports }[S.tab];
-    app.innerHTML = `${header()}<main class="main">${pageHead(M)}${screen(M)}</main>
-      <nav class="nav" aria-label="Разделы">${NAV.map(([k, l, ico]) => `<button class="${S.tab === k ? 'on' : ''}" ${S.tab === k ? 'aria-current="page"' : ''} data-action="tab" data-value="${k}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ico}</svg>${l}</button>`).join('')}</nav>
-      ${sheet()}`;
+    app.innerHTML = `${header()}<main class="main">${pageHead(M)}${screen(M)}</main>${navHtml()}${sheet()}`;
   }
 
   let toastTimer;
@@ -465,6 +608,7 @@
   }
 
   async function testPush() {
+    if (isLive()) { toast('Тестовое уведомление пока работает только в демо-кабинете.'); return; }
     const W = model(S.project, '7');
     if (!('Notification' in window) || !('serviceWorker' in navigator)) {
       toast(isIOS() ? 'На iPhone уведомления работают после установки на экран «Домой».' : 'Этот браузер не поддерживает уведомления.');
@@ -501,23 +645,39 @@
         if (v === 'tg' && S.tg) toast('В рабочей версии отчёт продублирует Telegram-бот.');
         break;
       case 'testPush': testPush(); break;
+      case 'reloadLive': LIVE.key = null; render(); break;
       case 'sheet': go({ sheet: v }); break;
       case 'closeSheet': go({ sheet: null }); break;
       case 'project': store.set('project', v); go({ project: v, sheet: null, built: false }, true); break;
-      case 'logout': store.del('user'); store.del('project'); go({ user: null, sheet: null, tab: 'home', built: false }, true); break;
+      case 'logout': signOut(); break;
       case 'install': go({ sheet: 'install' }); break;
       case 'nativeInstall': if (deferredInstall) { deferredInstall.prompt(); deferredInstall = null; } go({ sheet: null }); break;
       case 'hideInstall': store.set('installHidden', true); go({ installHidden: true }); break;
     }
   });
 
-  app.addEventListener('submit', (e) => {
+  app.addEventListener('submit', async (e) => {
     const f = e.target.closest('[data-form="login"]');
     if (!f) return;
     e.preventDefault();
     const login = f.login.value.trim().toLowerCase(), pass = f.pass.value;
+    S.loginName = f.login.value.trim();
+    if (login.includes('@')) {
+      if (S.loginBusy) return;
+      go({ loginBusy: true, loginError: '' });
+      try {
+        const d = await authRequest('password', { email: login, password: pass });
+        saveSession(d, login, 'AdsLAB');
+        liveClient(login, 'AdsLAB');
+        store.set('user', login); store.set('project', 'adslab');
+        go({ user: login, project: 'adslab', loginBusy: false, loginError: '', tab: 'home', period: '30' }, true);
+      } catch (err) {
+        go({ loginBusy: false, loginError: err.message === 'credentials' ? 'Неверный e-mail или пароль.' : 'Нет связи с сервером. Попробуйте ещё раз.' });
+      }
+      return;
+    }
     const c = DEMO.clients[login];
-    if (!c || c.password !== pass) { go({ loginError: 'Неверный логин или пароль.' }); return; }
+    if (!c || c.live || c.password !== pass) { go({ loginError: 'Неверный логин или пароль.' }); return; }
     store.set('user', login); store.set('project', c.projects[0]);
     go({ user: login, project: c.projects[0], loginError: '', tab: 'home', period: '30' }, true);
   });
