@@ -1,5 +1,5 @@
 // Офлайн-кэш AdsLAB. При каждом обновлении приложения меняйте VERSION.
-const VERSION = 'adslab-v3';
+const VERSION = 'adslab-v4';
 const ASSETS = [
   "./",
   "index.html",
@@ -47,13 +47,18 @@ self.addEventListener('activate', (e) => {
     .then(() => self.clients.claim()));
 });
 
-// Сначала из кэша (быстро и без сети), в фоне обновляем кэш.
+// Страница, скрипты и стили: сначала из сети (чтобы обновления приходили сразу), без сети из кэша.
+// Картинки и шрифты: сначала из кэша.
 self.addEventListener('fetch', (e) => {
   const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  const url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== self.location.origin) return;
+  const fresh = req.mode === 'navigate' || /\.(js|css|html|webmanifest)$/.test(url.pathname) || url.pathname.endsWith('/');
   e.respondWith(caches.open(VERSION).then(async (cache) => {
     const hit = await cache.match(req, { ignoreSearch: true });
-    const net = fetch(req).then((res) => { if (res.ok) cache.put(req, res.clone()); return res; }).catch(() => hit);
+    const net = fetch(req, fresh ? { cache: 'no-cache' } : undefined)
+      .then((res) => { if (res.ok) cache.put(req, res.clone()); return res; });
+    if (fresh) return net.catch(() => hit || Response.error());
     if (hit) { e.waitUntil(net.then(() => undefined, () => undefined)); return hit; }
     return net;
   }));
