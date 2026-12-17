@@ -26,16 +26,33 @@ const CLASS_GUIDE: Record<string, string> = {
   prem: "Премиум-класс. Акцент на роскошь и эксклюзивность. Посылы: «Живите в окружении роскоши», «Клубный дом для избранных», «Авторская архитектура», «Пентхаусы с видом на город». Визуал: чёрный, золото, глубокий коричневый, HDR-качество, мрамор, дерево, много воздуха, VIP-подача.",
 };
 
-async function gemini(model: string, key: string, body: unknown) {
-  const r = await fetch(`https://generativelanguage.googleapis.com/${API_VER}/models/${model}:generateContent`, {
-    method: "POST",
-    headers: { "x-goog-api-key": key, "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
+async function gemini(model: string, key: string, body: unknown, timeoutMs = 110_000) {
+  const ac = new AbortController();
+  const timer = setTimeout(() => ac.abort(), timeoutMs);
+  let r: Response;
+  try {
+    r = await fetch(`https://generativelanguage.googleapis.com/${API_VER}/models/${model}:generateContent`, {
+      method: "POST",
+      headers: { "x-goog-api-key": key, "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      signal: ac.signal,
+    });
+  } catch (e) {
+    clearTimeout(timer);
+    console.error(`[gemini] ${model} timeout/network`, String(e));
+    throw Object.assign(new Error("Google не ответил за 2 минуты"), { code: "timeout", status: 504 });
+  }
+  clearTimeout(timer);
   const d = await r.json().catch(() => ({}));
   if (!r.ok) {
     const msg = d?.error?.message || `Google ответил ${r.status}`;
-    const code = r.status === 429 ? "rate_limited" : r.status === 403 || r.status === 401 ? "key_invalid" : r.status === 400 && /billing|FAILED_PRECONDITION|paid/i.test(msg) ? "billing" : "google_error";
+    const st = d?.error?.status || "";
+    console.error(`[gemini] ${model} ${r.status} ${st}: ${msg.slice(0, 600)}`);
+    const quotaZero = /limit:\s*0|free[_ ]tier|billing|prepay|credit|FAILED_PRECONDITION/i.test(msg);
+    const code = r.status === 429 ? (quotaZero ? "billing" : "rate_limited")
+      : r.status === 403 || r.status === 401 ? "key_invalid"
+      : r.status === 404 ? "model_not_found"
+      : r.status === 400 && quotaZero ? "billing" : "google_error";
     throw Object.assign(new Error(msg), { code, status: r.status });
   }
   return d;
@@ -147,6 +164,7 @@ SCENE: ${scene}`;
       if (!img?.data) {
         await log("scene", false, size);
         const reason = d?.candidates?.[0]?.finishReason || d?.promptFeedback?.blockReason || "";
+        console.error(`[scene] no image, reason=${reason}`);
         return json({ ok: false, error: "no_image_returned", reason, text: textOf(d).slice(0, 300) }, 502);
       }
       await log("scene", true, size);
@@ -155,6 +173,6 @@ SCENE: ${scene}`;
 
     return json({ ok: false, error: "unknown_action" }, 400);
   } catch (e: any) {
-    return json({ ok: false, error: e?.code || "error", message: String(e?.message || e) }, e?.status === 429 ? 429 : 502);
+    return json({ ok: false, error: e?.code || "error", message: String(e?.message || e).slice(0, 400) }, e?.status === 429 ? 429 : 502);
   }
 });
