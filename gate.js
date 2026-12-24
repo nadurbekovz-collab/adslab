@@ -43,8 +43,8 @@
     for (const c of A.css) { const s = document.createElement('style'); s.textContent = c; document.head.append(s); }
     document.body.insertAdjacentHTML('afterbegin', A.html);
     for (const c of A.js) await script(c);
-    // Настройки и доступ: видит только владелец. Сбой здесь не мешает самому приложению.
-    window.AdsAccess?.({ url: SUPA, key: KEY, token, place: (b) => { const t = $('tools'); if (cfg.name === 'strat' && t) t.append(b); else document.querySelector('header')?.append(b); } })?.catch(console.error);
+    // Настройки. Сбой здесь не мешает самому приложению.
+    window.AdsAccess?.({ app: cfg.name === 'strat' ? 'board' : 'creatives', url: SUPA, key: KEY, token, session: S.get, forget: S.del, place: (b) => { const t = $('tools'); if (cfg.name === 'strat' && t) t.append(b); else document.querySelector('header')?.append(b); } })?.catch(console.error);
   }
   (async () => { if (!S.get()?.access_token) return login('auth'); try { await start(); } catch (e) { console.error(e); if ($('gate')) login(e.code); } })();
 })();

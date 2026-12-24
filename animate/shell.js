@@ -21,6 +21,6 @@ async function start(){const t=await token(),r=await fetch(SUPA+'/rest/v1/app_ke
  window.claude={use:async n=>n==='sample'?sample:n==='downloads'?downloads:null};
  const st=document.createElement('style');st.textContent=A.css;document.head.append(st);const m=document.createElement('div');m.innerHTML=A.html.replace('<h1>Оживи креатив</h1>','<div class="ttl"><img class="lg3" src="logo3d.png" alt="AdsLAB" width="64" height="64"><h1>Motion</h1></div>');$('gate').remove();document.body.append(...m.childNodes);$('out').onclick=()=>{post('/auth/v1/logout?scope=local',{},(S.get()||mem)?.access_token).catch(()=>{}).finally(()=>{S.del();location.reload()})};
  for(const c of[A.mux,A.demo,A.film,A.app])await js(url(c,'text/javascript'));
- window.AdsAccess?.({url:SUPA,key:KEY,token,place:b=>{b.style.cssText='position:absolute;top:22px;right:112px';document.querySelector('header')?.append(b)}})?.catch(console.error)}
+ window.AdsAccess?.({app:'motion',url:SUPA,key:KEY,token,session:()=>S.get()||mem,forget:()=>{S.del();mem=null},place:b=>{b.style.cssText='position:absolute;top:22px;right:20px';document.querySelector('header')?.append(b)}})?.catch(console.error)}
 (async()=>{if(!S.get()?.access_token)return login('auth');try{await start()}catch(e){console.error(e);if($('gate'))login(e.code)}})();
 })();
