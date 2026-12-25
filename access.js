@@ -219,13 +219,11 @@ window.AdsAccess = (() => {
     else menu.append(item('bell', 'Профиль и уведомления', 'Фото, должность, напоминания, команда', () => { dlg.close(); document.querySelector('#tools [data-a=settings]')?.click(); }));
     // Фон входа: своя картинка, хранится только в этом браузере
     const bgn = app === 'board' ? 'strat' : app, shot = el('img', { alt: 'Экран входа', style: 'width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;display:block' });
-    const bgBack = btn('Вернуть нашу картину', () => { Vhod.reset([bgn]); drawBg(); say('Вернули картину приложения.'); }), bgAll = btn('Поставить во все приложения AdsLAB', () => {
-      try { Vhod.spread(bgn); drawBg(); say('Готово: картинка стоит во всех приложениях.'); } catch (e) { say(e.message, true); }
-    });
-    const drawBg = () => { const v = Vhod.get(bgn); shot.src = v || (fin ? '' : './') + 'vhod.webp'; bgBack.hidden = bgAll.hidden = !v; };
+    const bgBack = btn('Вернуть нашу картину', () => { Vhod.reset([bgn]); drawBg(); say('Вернули картину приложения.'); });
+    const drawBg = () => { const v = Vhod.get(bgn); shot.src = v || (fin ? '' : './') + 'vhod.webp'; bgBack.hidden = !v; };
     const bgPage = el('section', {}, el('p', { textContent: 'Картинка, которая встречает на входе. Её видишь только ты и только в этом браузере, никуда не отправляется.' }), shot, el('div', { className: 'bt' }, btn('Выбрать свою картинку', async () => {
       const f = await Vhod.choose(); if (!f) return; say('Ставлю…'); try { await Vhod.set([bgn], f); drawBg(); say('Готово. Увидишь её, когда откроешь приложение.'); } catch (e) { say(e.message, true); }
-    }, ''), bgBack), el('div', { className: 'bt' }, bgAll));
+    }, ''), bgBack));
     if (window.Vhod) menu.append(item('image', 'Фон входа', 'Поставить свою картинку', () => { open('Фон входа', bgPage); drawBg(); }));
     if (HELP[app]) menu.append(item('book', 'Справочник', 'Как пользоваться приложением', help));
     const cls = btn('×', () => dlg.close(), 'x bk'); cls.setAttribute('aria-label', 'Закрыть');
