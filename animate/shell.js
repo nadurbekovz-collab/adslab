@@ -17,7 +17,7 @@ async function start(){const t=await token(),r=await fetch(SUPA+'/rest/v1/app_ke
  const z=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},ck,b.subarray(12)).catch(()=>{throw E('broken')}),A=await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
  window.FILES=Object.fromEntries(Object.entries(A.files).map(([n,[t,d]])=>[n,url(Uint8Array.from(atob(d),c=>c.charCodeAt(0)),t)]));
  const send=async(blob,add)=>{const u=new Uint8Array(await blob.arrayBuffer());let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));const q=await post('/functions/v1/animate-ai',{image:btoa(s),...add},await token()),d=await q.json().catch(()=>({}));if(!d.ok)throw E(d.error||'server');return d};
- const sample=Object.assign(()=>{},{limits:async()=>({images:{maxCount:1}}),json:async(_,o)=>send([].concat(o.images)[0]),story:async(a,b)=>(await send(b,{mode:'story',...a})).story});
+ const sample=null&&Object.assign(()=>{},{limits:async()=>({images:{maxCount:1}}),json:async(_,o)=>send([].concat(o.images)[0]),story:async(a,b)=>(await send(b,{mode:'story',...a})).story});
  const downloads={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);return{status:'saved'}}};
  window.claude={use:async n=>n==='sample'?sample:n==='downloads'?downloads:null};
  const st=document.createElement('style');st.textContent=A.css;document.head.append(st);const m=document.createElement('div');m.innerHTML=A.html;$('gate').remove();document.body.append(...m.childNodes);

@@ -42,6 +42,8 @@
     for (const h of A.links) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = h; document.head.append(l); }
     for (const c of A.css) { const s = document.createElement('style'); s.textContent = c; document.head.append(s); }
     document.body.insertAdjacentHTML('afterbegin', A.html);
+    // Пара логотипов: приложение × AdsLAB
+    { const g = document.querySelector('header .hlogo'); if (g) { const m = g.cloneNode(); m.src = 'icons/cr3-192.png'; m.alt = ''; const x = document.createElement('i'); x.textContent = '×'; x.setAttribute('aria-hidden', 'true'); x.style.cssText = 'font:400 18px/1 system-ui,sans-serif;opacity:.6;font-style:normal;margin:0 -4px'; g.before(m, x); } }
     for (const c of A.js) await script(c);
     // Настройки. Сбой здесь не мешает самому приложению.
     window.AdsAccess?.({ app: cfg.name === 'strat' ? 'board' : 'creatives', url: SUPA, key: KEY, token, session: S.get, forget: S.del, place: (b) => { const t = $('tools'); if (cfg.name === 'strat' && t) t.append(b); else document.querySelector('header')?.append(b); } })?.catch(console.error);

@@ -17,6 +17,7 @@ window.AdsAccess = (() => {
 #ax label.t{display:grid;gap:4px;font-size:15px;font-weight:400;color:var(--fg);margin:0}#ax input.i,#ax select.i{font:16px/1.3 system-ui,-apple-system,sans-serif;width:100%;min-height:46px;padding:0 12px;border:1px solid var(--in);border-radius:10px;background:var(--bg);color:var(--fg);margin:0}#ax a{color:var(--link)}#ax #axm:empty{display:none}#ax #axm{color:var(--fg);font-weight:600;position:sticky;top:0;z-index:1;background:var(--bg);padding:12px 0;margin:-12px 0}#ax #axm.e{color:var(--bad)}@media(max-width:600px){#tools{gap:0}#tools #me{font-size:0}#tools #me>*{font-size:16px}#tools #me>*:not(:first-child){display:none}#tools #axb{width:40px}}
 #who,#out,#dr form[data-f=pass]{display:none!important}#dr div:has(>.tm.ac){display:none!important}`;
   const ICON = {
+    image: '<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10" r="1.6"/><path d="M4 17l5-4.5 3.5 3 3-2.5 5 4"/>',
     user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>', lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
     bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/>', book: '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>'
   };
@@ -38,8 +39,8 @@ window.AdsAccess = (() => {
       ['Как скачать', 'PNG под креативом скачает один, «Скачать всё (ZIP)» справа вверху заберёт все сразу.']
     ],
     motion: [
-      ['Как сделать ролик', 'Выбери креатив и нажми «Придумать идею». Выбери историю, нажми «Собрать ролик», посмотри и нажми «Скачать MP4».'],
-      ['За что платим', 'Только за идеи и разбор на слои: их делает AI. Сборка, просмотр, скачивание и пример бесплатные.'],
+      ['Как сделать ролик', 'Нажми «Посмотреть на примере»: увидишь весь путь до готового ролика. Идеи по твоему креативу придумывает Claude, это делают в Motion внутри Claude.'],
+      ['За что платим', 'Ни за что: платный AI здесь выключен. Сборка, просмотр и скачивание бесплатные.'],
       ['Чем «История» отличается от «Просто оживить»', '«История»: ночь, касание, появляется дом, в конце твой креатив. «Просто оживить»: прежний режим, где двигаются слои самой картинки.'],
       ['Ролик не понравился', 'Нажми «Другая музыка» или «Другая идея». Или напиши словами, что не так, и нажми «Переделать».'],
       ['В ролике ошибка в тексте', 'На шаге «Идея» открой «Проверь тексты с креатива» и исправь до сборки.'],
@@ -178,7 +179,7 @@ window.AdsAccess = (() => {
     const NK = 'adslab:note:' + app, HK = NK + ':hour', keepIt = (k, v) => { try { localStorage.setItem(k, v); } catch { /* приватный режим */ } }, saved = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
     const able = 'Notification' in window && !/iPhone|iPad|Android/.test(navigator.userAgent), noteOn = () => able && Notification.permission === 'granted' && saved(NK) === '1';
     const ping = (text, always) => { if (!noteOn() || (!always && !document.hidden)) return false; try { const n = new Notification(label, { body: text, tag: NK, icon: document.querySelector('link[rel=icon][sizes="192x192"],link[rel="apple-touch-icon"]')?.href }); n.onclick = () => { focus(); n.close(); }; return true; } catch { return false; } };
-    const noteBox = el('div', { className: 'ax-nt' }), WHAT = { creatives: 'Скажем, когда креатив нарисован, а ты ушёл в другую вкладку.', motion: 'Скажем, когда готовы идеи или ролик, а ты ушёл в другую вкладку.', finance: 'Раз в день напомним внести операции.' };
+    const noteBox = el('div', { className: 'ax-nt' }), WHAT = { creatives: 'Скажем, когда креатив нарисован, а ты ушёл в другую вкладку.', motion: 'Скажем, когда ролик готов, а ты ушёл в другую вкладку.', finance: 'Раз в день напомним внести операции.' };
     const drawNote = () => {
       const k = [el('h3', { textContent: 'Уведомления' })];
       if (!able) k.push(el('p', { textContent: 'На телефоне пока не работают. Открой приложение на компьютере и включи там.' }));
@@ -216,9 +217,19 @@ window.AdsAccess = (() => {
     menu.append(item('user', 'Аккаунт', 'Почта, пароль, выход', account));
     if (app !== 'board') menu.append(item('bell', 'Профиль и уведомления', 'Фото, должность, напоминания', () => { open('Профиль и уведомления', profile); drawNote(); drawMe().catch(fail); }));
     else menu.append(item('bell', 'Профиль и уведомления', 'Фото, должность, напоминания, команда', () => { dlg.close(); document.querySelector('#tools [data-a=settings]')?.click(); }));
+    // Фон входа: своя картинка, хранится только в этом браузере
+    const bgn = app === 'board' ? 'strat' : app, shot = el('img', { alt: 'Экран входа', style: 'width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;display:block' });
+    const bgBack = btn('Вернуть нашу картину', () => { Vhod.reset([bgn]); drawBg(); say('Вернули картину приложения.'); }), bgAll = btn('Поставить во все приложения AdsLAB', () => {
+      try { Vhod.spread(bgn); drawBg(); say('Готово: картинка стоит во всех приложениях.'); } catch (e) { say(e.message, true); }
+    });
+    const drawBg = () => { const v = Vhod.get(bgn); shot.src = v || (fin ? '' : './') + 'vhod.webp'; bgBack.hidden = bgAll.hidden = !v; };
+    const bgPage = el('section', {}, el('p', { textContent: 'Картинка, которая встречает на входе. Её видишь только ты и только в этом браузере, никуда не отправляется.' }), shot, el('div', { className: 'bt' }, btn('Выбрать свою картинку', async () => {
+      const f = await Vhod.choose(); if (!f) return; say('Ставлю…'); try { await Vhod.set([bgn], f); drawBg(); say('Готово. Увидишь её, когда откроешь приложение.'); } catch (e) { say(e.message, true); }
+    }, ''), bgBack), el('div', { className: 'bt' }, bgAll));
+    if (window.Vhod) menu.append(item('image', 'Фон входа', 'Поставить свою картинку', () => { open('Фон входа', bgPage); drawBg(); }));
     if (HELP[app]) menu.append(item('book', 'Справочник', 'Как пользоваться приложением', help));
     const cls = btn('×', () => dlg.close(), 'x bk'); cls.setAttribute('aria-label', 'Закрыть');
-    const dlg = el('dialog', { id: 'ax', className: fin ? 'dark' : '' }, el('div', { className: 'in' }, el('div', { className: 'top' }, back, title, cls), msg, body));
+    const dlg = el('dialog', { id: 'ax', className: fin || app === 'board' ? 'dark' : '' }, el('div', { className: 'in' }, el('div', { className: 'top' }, back, title, cls), msg, body));
     dlg.setAttribute('aria-labelledby', 'axh'); dlg.onclick = (e) => { if (e.target === dlg) dlg.close(); };
     for (const t of ['keydown', 'paste', 'drop', 'dragover']) dlg.addEventListener(t, (e) => e.stopPropagation());
     const b = el('button', { id: 'axb', type: 'button', title: 'Настройки' }); b.setAttribute('aria-label', 'Настройки');

@@ -1,11 +1,14 @@
 // Офлайн-кэш AdsLAB. При каждом обновлении приложения меняйте VERSION.
-const VERSION = 'adslab-v6';
+const VERSION = 'adslab-v7';
 const ASSETS = [
   "./",
   "index.html",
   "styles.css",
   "data.js",
   "app.js",
+  "vhod.js",
+  "icons/vhod.webp",
+  "icons/vhod-m.webp",
   "manifest.webmanifest",
   "icons/cab2-touch-180.png",
   "icons/cab2-64.png",

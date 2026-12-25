@@ -431,7 +431,7 @@
 
   // ---------- вход ----------
   function login() {
-    return `<main class="login">
+    return `<main class="login"><picture class="login-pic" data-bg="cabinet"><source media="(max-width:760px)" srcset="icons/vhod-m.webp"><img src="icons/vhod.webp" alt=""></picture><div class="bgb" data-vhod-box><button type="button" data-vhod="pick"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10" r="1.6"/><path d="M4 17l5-4.5 3.5 3 3-2.5 5 4"/></svg>Свой фон</button><button type="button" data-vhod="reset" hidden>Вернуть</button></div><div class="login-card">
       <img class="logo-full" src="icons/logo3d-full.svg" alt="AdsLAB — партнёр застройщиков по маркетингу" width="280" height="65">
       <div class="login-copy"><h1 class="h-hero">Реклама, лиды и&nbsp;продажи<br><span class="accent">в одном месте</span></h1>
         <p class="muted">Кабинет клиента AdsLAB. Данные из Meta, CRM и отдела продаж собираются автоматически.</p></div>
@@ -443,7 +443,7 @@
         <div class="demo-hint">Демо-доступы: <b>demo-stroy</b> или <b>demo-park</b>, пароль <b>demo2026</b>. Все данные вымышленные.</div>
         ${!isStandalone() ? '<button class="link center" type="button" data-action="install">Как установить на телефон</button>' : ''}
       </form>
-    </main>`;
+    </div></main>`;
   }
 
   // ---------- отрисовка ----------
@@ -690,3 +690,5 @@
     window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
   }
 })();
+new MutationObserver(() => window.Vhod?.paint()).observe(document.getElementById('app'), { childList: true, subtree: true });
+window.Vhod?.paint();

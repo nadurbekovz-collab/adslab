@@ -180,3 +180,11 @@ h1,h2,p{margin:0}
   #print th,#print td{border-bottom:1px solid #ddd;padding:6px 4px;text-align:left}
   #print th{color:#666;font-weight:600}
 }
+
+#app>main.login{position:fixed;inset:0;width:auto;max-width:none;margin:0;overflow:auto;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;align-content:center;align-items:center;justify-items:end;min-height:0;padding:24px clamp(24px,8vw,150px);background:#cbbfb3;z-index:5;transform:none;animation:none}
+.login-pic{position:fixed;inset:0;z-index:-1}.login-pic img{width:100%;height:100%;object-fit:cover;object-position:0 50%;display:block}
+.login-card{background:#141210;color:var(--text);border-radius:22px;padding:32px;width:min(400px,100%);display:grid;gap:18px;box-shadow:0 24px 70px rgba(0,0,0,.28)}
+.login-pic.own img{object-position:50% 50%!important}.login .bgb{position:fixed}
+.login-card .h-hero{font-size:27px;line-height:1.12}
+@media(max-width:760px){#app>main.login{align-content:end;align-items:end;justify-items:center;padding:27vh 14px calc(14px + var(--safe-b))}.login-card{padding:22px;gap:14px;width:min(440px,100%)}.login-pic img{object-position:50% 0}.login-card .h-hero{font-size:23px}.login-card .login-copy p{display:none}.login-card .login-form{gap:8px}}
+.bgb{position:absolute;left:20px;bottom:20px;display:flex;gap:8px;z-index:1}.bgb button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:12px;background:rgba(15,15,17,.72);color:#fff;font-size:14px;font-weight:500}.bgb button[hidden]{display:none}.bgb button:hover{background:rgba(15,15,17,.92)}.bgb button:focus-visible{outline:3px solid #fff}.bgb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}@media(max-width:760px){.bgb{left:auto;right:14px;top:14px;bottom:auto}}
