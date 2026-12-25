@@ -12,13 +12,13 @@ window.AdsAccess = (() => {
 #ax{--bg:#fff;--fg:#100f0d;--dim:#5f5a54;--ln:#e4e0da;--soft:#f3f1ee;--go:#100f0d;--link:#a33a0b;--bad:#b3261e;--in:#8b857e;box-sizing:border-box;border:0;padding:0;margin:auto;width:min(560px,calc(100vw - 24px));max-height:min(760px,calc(100dvh - 24px));border-radius:18px;background:var(--bg);color:var(--fg);color-scheme:light;font:16px/1.45 system-ui,-apple-system,sans-serif;overflow:auto;text-align:left}#ax::backdrop{background:rgba(16,15,13,.6)}
 #ax *{box-sizing:border-box;letter-spacing:normal}#ax .in{padding:22px;display:grid;gap:18px}#ax .top{display:flex;align-items:center;justify-content:space-between;gap:12px}#ax h2{font:700 24px/1.2 system-ui,-apple-system,sans-serif;margin:0;color:inherit}#ax h3{font:700 17px/1.3 system-ui,-apple-system,sans-serif;margin:0;color:inherit}#ax p{margin:0;color:var(--dim);font-size:15px}
 #ax button{text-align:center;justify-content:center;font:600 16px/1.2 system-ui,-apple-system,sans-serif;min-height:46px;padding:0 18px;border:0;border-radius:10px;background:var(--go);color:#fff;cursor:pointer;width:auto;margin:0}#ax button.x{background:var(--soft);color:var(--fg)}#ax button:disabled{opacity:.5}
-#ax [hidden]{display:none!important}#ax.dark{--bg:#151517;--fg:#f4f3f1;--dim:#a4a2a9;--ln:#323238;--soft:#26262a;--go:#c2410c;--link:#ff8a5c;--bad:#ff8a80;--in:#6a6a74;color-scheme:dark}#ax section{display:grid;gap:14px}#ax .top h2{flex:1;min-width:0}#ax .top{margin:0;padding:0}#ax button.bk{width:46px;padding:0;font-size:22px;flex:none}#ax .menu{display:grid;border:1px solid var(--ln);border-radius:14px;overflow:hidden}#ax .menu button{display:flex;align-items:center;gap:14px;justify-content:flex-start;text-align:left;background:none;color:var(--fg);border-radius:0;padding:12px 14px;min-height:64px;width:100%}#ax .menu button+button{border-top:1px solid var(--ln)}#ax .menu button:hover{background:var(--soft)}#ax .menu button:focus-visible{outline-offset:-3px}#ax .menu svg{width:24px;height:24px;flex:none;fill:none;stroke:#f15622;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#ax .menu span{flex:1;min-width:0}#ax .menu small{display:block;font-size:14px;font-weight:400;color:var(--dim);margin-top:2px}#ax .menu i{font-style:normal;font-size:22px;color:var(--dim)}#ax details p{color:var(--fg)}#ax .bt{display:flex;flex-wrap:wrap;gap:10px}#ax details{border:1px solid var(--ln);border-radius:12px}#ax summary{display:list-item;list-style:disclosure-closed inside;cursor:pointer;min-height:48px;padding:12px 14px;font-weight:600}#ax details>div,#ax details>form{padding:2px 14px 14px;border:0;display:grid;gap:12px}#ax details[open]>summary{list-style-type:disclosure-open}#ax ol{margin:0;padding-left:22px;display:grid;gap:6px}#ax ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}#ax ul li{border:1px solid var(--ln);border-radius:12px;padding:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px}#ax ul li>div:first-child{min-width:0;flex:1 1 200px}#ax .ax-nm{font-weight:700}#ax .ax-ml{font-size:14px;color:var(--dim);overflow-wrap:anywhere}#ax .ax-wr{font-size:14px;color:var(--link)}
+#ax [hidden]{display:none!important}#ax.dark{--bg:#151517;--fg:#f4f3f1;--dim:#a4a2a9;--ln:#323238;--soft:#26262a;--go:#c2410c;--link:#ff8a5c;--bad:#ff8a80;--in:#6a6a74;color-scheme:dark}#ax section{display:grid;gap:14px}#ax .top h2{flex:1;min-width:0}#ax .top{margin:0;padding:0;border:0}#ax button.bk{width:46px;padding:0;font-size:22px;flex:none}#ax .menu{display:grid;border:1px solid var(--ln);border-radius:14px;overflow:hidden}#ax .menu button{display:flex;align-items:center;gap:14px;justify-content:flex-start;text-align:left;background:none;color:var(--fg);border-radius:0;padding:12px 14px;min-height:64px;width:100%}#ax .menu button+button{border-top:1px solid var(--ln)}#ax .menu button:hover{background:var(--soft)}#ax .menu button:focus-visible{outline-offset:-3px}#ax .menu svg{width:24px;height:24px;flex:none;fill:none;stroke:#f15622;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#ax .menu span{flex:1;min-width:0}#ax .menu small{display:block;font-size:14px;font-weight:400;color:var(--dim);margin-top:2px}#ax .menu i{font-style:normal;font-size:22px;color:var(--dim)}#ax details p{color:var(--fg)}#ax .me{display:flex;align-items:center;gap:16px;flex-wrap:wrap}#ax .ph{width:84px;height:84px;border-radius:50%;overflow:hidden;background:#c2410c;color:#fff;display:grid;place-items:center;font-size:32px;font-weight:700;flex:none}#ax .ph img{width:100%;height:100%;object-fit:cover;display:block;border:0;padding:0;margin:0;border-radius:0;max-width:none;background:none}#ax .nt{border-top:1px solid var(--ln);padding-top:18px;display:grid;gap:12px}#ax .bt{display:flex;flex-wrap:wrap;gap:10px}#ax details{border:1px solid var(--ln);border-radius:12px}#ax summary{display:list-item;list-style:disclosure-closed inside;cursor:pointer;min-height:48px;padding:12px 14px;font-weight:600}#ax details>div,#ax details>form{padding:2px 14px 14px;border:0;display:grid;gap:12px}#ax details[open]>summary{list-style-type:disclosure-open}#ax ol{margin:0;padding-left:22px;display:grid;gap:6px}#ax ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}#ax ul li{border:1px solid var(--ln);border-radius:12px;padding:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px}#ax ul li>div:first-child{min-width:0;flex:1 1 200px}#ax .ax-nm{font-weight:700}#ax .ax-ml{font-size:14px;color:var(--dim);overflow-wrap:anywhere}#ax .ax-wr{font-size:14px;color:var(--link)}
 #ax .ax-wr{flex-basis:100%}#ax label.c{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;margin:0;font-size:16px;font-weight:400;color:var(--fg)}#ax input[type=checkbox]{width:22px;height:22px;min-height:0;margin:0;accent-color:#f15622;flex:none}#ax form{display:grid;gap:12px;margin:0}
-#ax label.t{display:grid;gap:4px;font-size:15px;font-weight:400;color:var(--fg);margin:0}#ax input.i{font:16px/1.3 system-ui,-apple-system,sans-serif;width:100%;min-height:46px;padding:0 12px;border:1px solid var(--in);border-radius:10px;background:var(--bg);color:var(--fg);margin:0}#ax a{color:var(--link)}#ax #axm:empty{display:none}#ax #axm{color:var(--fg);font-weight:600;position:sticky;top:0;z-index:1;background:var(--bg);padding:12px 0;margin:-12px 0}#ax #axm.e{color:var(--bad)}@media(max-width:600px){#tools{gap:0}#tools #me{font-size:0}#tools #me>*{font-size:16px}#tools #me>*:not(:first-child){display:none}#tools #axb{width:40px}}
+#ax label.t{display:grid;gap:4px;font-size:15px;font-weight:400;color:var(--fg);margin:0}#ax input.i,#ax select.i{font:16px/1.3 system-ui,-apple-system,sans-serif;width:100%;min-height:46px;padding:0 12px;border:1px solid var(--in);border-radius:10px;background:var(--bg);color:var(--fg);margin:0}#ax a{color:var(--link)}#ax #axm:empty{display:none}#ax #axm{color:var(--fg);font-weight:600;position:sticky;top:0;z-index:1;background:var(--bg);padding:12px 0;margin:-12px 0}#ax #axm.e{color:var(--bad)}@media(max-width:600px){#tools{gap:0}#tools #me{font-size:0}#tools #me>*{font-size:16px}#tools #me>*:not(:first-child){display:none}#tools #axb{width:40px}}
 #who,#out,#dr form[data-f=pass]{display:none!important}#dr div:has(>.tm.ac){display:none!important}`;
   const ICON = {
     user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>', lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
-    bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/>', book: '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>', phone: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>'
+    bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/>', book: '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>'
   };
   // Справочник: короткие ответы, как пользоваться открытым приложением
   const HELP = {
@@ -38,11 +38,19 @@ window.AdsAccess = (() => {
       ['Как скачать', 'PNG под креативом скачает один, «Скачать всё (ZIP)» справа вверху заберёт все сразу.']
     ],
     motion: [
-      ['Как сделать ролик', 'Выбери картинку, нажми «Разобрать на слои», посмотри результат и нажми «Записать MP4». Потом «Скачать».'],
-      ['За что платим', 'Только за «Разобрать на слои»: несколько центов за раз. Просмотр, правка и запись бесплатные.'],
-      ['Слой вырезан неровно', 'Нажми «Править слои», обведи нужное место, потом «Пересобрать».'],
-      ['Как поменять музыку', 'В блоке «Ролик» нажми «Своя музыка» и выбери файл. Кнопка «Встроенная» вернёт обычную.'],
-      ['Запись не идёт', 'Открой Motion в Chrome на компьютере: там запись работает лучше всего.']
+      ['Как сделать ролик', 'Выбери креатив и нажми «Придумать идею». Выбери историю, нажми «Собрать ролик», посмотри и нажми «Скачать MP4».'],
+      ['За что платим', 'Только за идеи и разбор на слои: их делает AI. Сборка, просмотр, скачивание и пример бесплатные.'],
+      ['Чем «История» отличается от «Просто оживить»', '«История»: ночь, касание, появляется дом, в конце твой креатив. «Просто оживить»: прежний режим, где двигаются слои самой картинки.'],
+      ['Ролик не понравился', 'Нажми «Другая музыка» или «Другая идея». Или напиши словами, что не так, и нажми «Переделать».'],
+      ['В ролике ошибка в тексте', 'На шаге «Идея» открой «Проверь тексты с креатива» и исправь до сборки.'],
+      ['Видео не записывается', 'Открой Motion в Chrome на компьютере и не закрывай страницу, пока идёт запись.']
+    ],
+    finance: [
+      ['Что показывает приложение', 'Деньги агентства: выручку, расходы и прибыль. Данные берёт из Google Таблицы ДДС.'],
+      ['Как внести операцию', 'Открой вкладку «Ввод» и заполни поля. Операция сразу запишется в таблицу.'],
+      ['Просит адрес и ключ', 'Так бывает на новом телефоне или в новом браузере. Впиши их один раз, дальше приложение запомнит. Выдаёт их владелец.'],
+      ['Цифры неверные', 'Исправь строку в таблице ДДС и обнови данные в приложении.'],
+      ['Данные не загружаются', 'Проверь интернет и открывается ли сама таблица ДДС. Если таблица открывается, а данных нет, напиши владельцу.']
     ]
   };
   const ways = () => {
@@ -98,17 +106,16 @@ window.AdsAccess = (() => {
         try { await leave('global'); forget(); location.reload(); } catch (x) { fail(x); }
       })));
 
-    // Приложение
+    // Иконка и обновление: живут в справочнике
     const alone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
     const inst = btn('Установить', async () => { const e = install; if (!e) return; install = null; inst.hidden = true; await e.prompt(); }, '');
-    const about = el('section');
-    const used = el('p'); if (app === 'creatives') about.append(used);
-    if (!alone) about.append(fold('Добавить иконку на экран', el('div', {}, el('ol', {}, ...ways().map((t) => el('li', { textContent: t }))), inst)));
-    about.append(el('p', { textContent: 'Если что-то работает не так, сначала обнови: загрузится самая свежая версия.' + (app === 'motion' ? ' Незаписанный ролик пропадёт.' : '') }), el('div', { className: 'bt' }, btn('Обновить приложение', async () => {
+    const extra = [];
+    if (!alone) extra.push(fold('Добавить иконку на экран', el('div', {}, el('ol', {}, ...ways().map((t) => el('li', { textContent: t }))), inst)));
+    extra.push(fold('Приложение работает странно', el('div', {}, el('p', { textContent: 'Если что-то работает не так, сначала обнови: загрузится самая свежая версия.' + (app === 'motion' ? ' Незаписанный ролик пропадёт.' : '') }), el('div', { className: 'bt' }, btn('Обновить приложение', async () => {
       if (app === 'motion' && !confirm('Обновить? Незаписанный ролик пропадёт.')) return;
       try { for (const r of await navigator.serviceWorker?.getRegistrations() || []) if (r.scope.startsWith(new URL('./', location.href).href)) await r.update(); } catch { /* не страшно, страница всё равно обновится */ }
       location.reload();
-    })));
+    })))));
 
     // Доступ: только владелец, только это приложение
     const list = el('ul'), access = el('section');
@@ -136,20 +143,80 @@ window.AdsAccess = (() => {
     };
     access.append(el('p', { textContent: `Кто может заходить в приложение «${label}». На другие приложения не влияет.` }), list, fold('Добавить человека', form));
 
+    // Профиль: общий со страт. доской. Кого на доске нет, у того имя и должность хранятся в его аккаунте.
+    const face = el('div', { className: 'ph' }), file = el('input', { type: 'file', accept: 'image/*', hidden: true }), pick = btn('Загрузить фото', () => file.click()), wipe = btn('Убрать фото', () => put({ photo: null }, 'Фото убрано.'));
+    const [ml1, me1] = field('Имя', { autocomplete: 'name', maxLength: 60 }), [ml2, me2] = field('Должность', { required: false, autocomplete: 'organization-title', maxLength: 60, placeholder: 'Например: дизайнер' }), msave = el('button', { textContent: 'Сохранить' });
+    const mine = el('form', {}, ml1, ml2, el('div', { className: 'bt' }, msave)), photoRow = el('div', { className: 'me' }, face, el('div', { className: 'bt' }, pick, wipe), file);
+    const noBoard = el('p', { textContent: 'Фото можно поставить, когда владелец откроет тебе страт. доску: профиль у них общий.' });
+    let person = null, meData = {};
+    const read = async (path) => { const x = await fetch(url + path, { cache: 'no-store', headers: await H() }).catch(() => { throw new Error('network'); }); if (!x.ok) throw new Error('server'); return x.json(); };
+    const show = () => {
+      me1.value = meData.name || ''; me2.value = meData.role || ''; const ok = /^data:image\/jpeg;base64,[\w+/=]+$/.test(meData.photo || '');
+      face.replaceChildren(ok ? el('img', { src: meData.photo, alt: 'Твоё фото' }) : (meData.name || mail || '?')[0].toUpperCase()); wipe.hidden = !ok; pick.textContent = ok ? 'Сменить фото' : 'Загрузить фото'; photoRow.hidden = !person; noBoard.hidden = !!person;
+    };
+    const drawMe = async () => {
+      const a = await read('/rest/v1/strat_access?select=person&email=eq.' + encodeURIComponent(mail.toLowerCase())); person = a[0]?.person || null;
+      if (person) meData = (await read('/rest/v1/strat_docs?select=data&deleted=is.false&path=eq.' + encodeURIComponent('people/' + person)))[0]?.data || {};
+      else { const m = (await read('/auth/v1/user')).user_metadata || {}; meData = { name: m.name, role: m.role }; }
+      show();
+    };
+    const put = async (d, done) => {
+      say('Сохраняю…');
+      try {
+        if (person) { const x = await rpc('strat_update', { p: 'people/' + person, d }); if (!x?.length) throw new Error('server'); } else await send('/auth/v1/user', { data: d }, 'PUT');
+        meData = { ...meData, ...d }; show(); say(done);
+      } catch (e) { fail(e); }
+    };
+    mine.onsubmit = async (e) => { e.preventDefault(); const name = me1.value.trim(); if (!name) return say('Напиши имя.', true); msave.disabled = true; await put({ name, role: me2.value.trim() }, 'Профиль сохранён.'); msave.disabled = false; };
+    file.onchange = async () => {
+      const f = file.files[0]; file.value = ''; if (!f) return; let im; try { im = await createImageBitmap(f); } catch { return say('Этот файл не открылся. Нужна картинка JPG или PNG.', true); }
+      const n = Math.min(im.width, im.height), c = el('canvas', { width: 240, height: 240 }), g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 240, 240);
+      g.drawImage(im, (im.width - n) / 2, (im.height - n) * 0.25, n, n, 0, 0, 240, 240); await put({ photo: c.toDataURL('image/jpeg', 0.9) }, 'Фото сохранено. Его видит команда.');
+    };
+
+    // Уведомления: работают, пока приложение открыто, даже в соседней вкладке
+    const NK = 'adslab:note:' + app, HK = NK + ':hour', keepIt = (k, v) => { try { localStorage.setItem(k, v); } catch { /* приватный режим */ } }, saved = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+    const able = 'Notification' in window && !/iPhone|iPad|Android/.test(navigator.userAgent), noteOn = () => able && Notification.permission === 'granted' && saved(NK) === '1';
+    const ping = (text, always) => { if (!noteOn() || (!always && !document.hidden)) return false; try { const n = new Notification(label, { body: text, tag: NK, icon: document.querySelector('link[rel=icon][sizes="192x192"],link[rel="apple-touch-icon"]')?.href }); n.onclick = () => { focus(); n.close(); }; return true; } catch { return false; } };
+    const noteBox = el('div', { className: 'nt' }), WHAT = { creatives: 'Скажем, когда креатив нарисован, а ты ушёл в другую вкладку.', motion: 'Скажем, когда готовы идеи или ролик, а ты ушёл в другую вкладку.', finance: 'Раз в день напомним внести операции.' };
+    const drawNote = () => {
+      const k = [el('h3', { textContent: 'Уведомления' })];
+      if (!able) k.push(el('p', { textContent: 'На телефоне пока не работают. Открой приложение на компьютере и включи там.' }));
+      else if (Notification.permission === 'denied') k.push(el('p', { textContent: 'Браузер их запретил. Нажми на значок слева от адреса сайта, разреши уведомления и обнови страницу.' }));
+      else {
+        const i = el('input', { type: 'checkbox', checked: noteOn() });
+        i.onchange = async () => { if (i.checked && await Notification.requestPermission() === 'granted') { keepIt(NK, '1'); say('Уведомления включены.'); } else { if (i.checked) say('Браузер не разрешил уведомления.', true); else say('Уведомления выключены.'); keepIt(NK, '0'); } drawNote(); };
+        k.push(el('p', { textContent: WHAT[app] + ' Приложение должно быть открыто.' }), el('label', { className: 'c' }, i, 'Присылать на этом компьютере'));
+        if (noteOn()) {
+          if (fin) { const h = el('select', { className: 'i' }, ...[10, 12, 15, 18, 20, 21].map((x) => el('option', { value: x, textContent: x + ':00', selected: String(x) === (saved(HK) || '18') }))); h.onchange = () => { keepIt(HK, h.value); say(`Напомним в ${h.value}:00.`); }; k.push(el('label', { className: 't' }, 'Во сколько', h)); }
+          k.push(el('div', { className: 'bt' }, btn('Прислать пробное', () => ping('Так будет выглядеть уведомление.', true) ? say('Отправили. Если не видно, проверь уведомления браузера в настройках компьютера.') : say('Браузер не показал уведомление.', true))));
+        }
+      }
+      noteBox.replaceChildren(...k);
+    };
+    const watch = (node, opt, fn) => node && new MutationObserver(fn).observe(node, opt), $id = (i) => document.getElementById(i);
+    if (app === 'creatives') { const num = () => parseInt($id('count')?.textContent, 10) || 0; let was = num(); watch($id('count'), { childList: true, characterData: true, subtree: true }, () => { const n = num(); if (n > was) ping('Креатив готов. Всего готовых: ' + n + '.'); was = n; }); }
+    if (app === 'motion') {
+      for (const [i, t] of [['s2', 'Идеи готовы. Выбери историю.'], ['s4', 'Ролик собран. Можно смотреть.']]) watch($id(i), { attributes: true, attributeFilter: ['hidden'] }, () => { if (!$id(i).hidden) ping(t); });
+      watch($id('nErr'), { childList: true }, () => { if ($id('nErr').textContent) ping('Не получилось. Открой Motion, там написано, что случилось.'); });
+      watch($id('status'), { childList: true, characterData: true, subtree: true }, () => { const t = $id('status').textContent; if (/^(Готово|Видео готово|Сцены готовы)/.test(t)) ping(t.split('.')[0] + '.'); });
+    }
+    if (fin) setInterval(() => { const d = new Date(), day = d.toDateString(); if (noteOn() && d.getHours() >= +(saved(HK) || 18) && saved(NK + ':day') !== day && ping('Внеси операции за сегодня во вкладке «Ввод».', true)) keepIt(NK + ':day', day); }, 60000);
+    const profile = el('section', {}, photoRow, mine, noBoard, noteBox);
+
     // Меню: каждый раздел открывается отдельной страницей
-    const help = el('section', {}, ...(HELP[app] || []).map(([q, a]) => fold(q, el('div', {}, el('p', { textContent: a })))));
+    const help = el('section', {}, ...(HELP[app] || []).map(([q, a]) => fold(q, el('div', {}, el('p', { textContent: a })))), ...extra);
     const title = el('h2', { id: 'axh', tabIndex: -1 }), back = btn('‹', () => open(), 'x bk'), menu = el('div', { className: 'menu' }), body = el('div'); back.setAttribute('aria-label', 'Назад');
     const item = (icon, name, sub, go) => {
       const b = btn('', typeof go === 'function' ? go : () => open(name, go), ''); b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[icon]}</svg>`;
       const s = el('small', { textContent: sub }), arrow = el('i', { textContent: '›' }); arrow.setAttribute('aria-hidden', 'true'); b.append(el('span', {}, name, s), arrow); return b;
     };
     const open = (name, page) => { say(''); title.textContent = name || 'Настройки'; back.hidden = !page; body.replaceChildren(page || menu); dlg.scrollTop = 0; if (dlg.open) title.focus({ preventScroll: true }); };
-    const accessItem = item('lock', 'Доступ', 'Кто может заходить', access); accessItem.hidden = true;
-    menu.append(item('user', 'Аккаунт', 'Почта, пароль, выход', account), accessItem);
-    if (app === 'board') menu.append(item('bell', 'Профиль и уведомления', 'Фото, должность, напоминания, команда', () => { dlg.close(); document.querySelector('#tools [data-a=settings]')?.click(); }));
+    const accessItem = item('lock', 'Доступ', 'Кто может заходить', access);
+    menu.append(item('user', 'Аккаунт', 'Почта, пароль, выход', account));
+    if (app !== 'board') menu.append(item('bell', 'Профиль и уведомления', 'Фото, должность, напоминания', () => { open('Профиль и уведомления', profile); drawNote(); drawMe().catch(fail); }));
+    else menu.append(item('bell', 'Профиль и уведомления', 'Фото, должность, напоминания, команда', () => { dlg.close(); document.querySelector('#tools [data-a=settings]')?.click(); }));
     if (HELP[app]) menu.append(item('book', 'Справочник', 'Как пользоваться приложением', help));
-    menu.append(item('phone', 'Приложение', (app === 'creatives' ? 'Расход, ' : '') + (alone ? 'обновление' : 'иконка на экран, обновление'), about));
-    menu.lastChild.querySelector('small').textContent = menu.lastChild.querySelector('small').textContent.replace(/^./, (c) => c.toUpperCase());
     const cls = btn('×', () => dlg.close(), 'x bk'); cls.setAttribute('aria-label', 'Закрыть');
     const dlg = el('dialog', { id: 'ax', className: fin ? 'dark' : '' }, el('div', { className: 'in' }, el('div', { className: 'top' }, back, title, cls), msg, body));
     dlg.setAttribute('aria-labelledby', 'axh'); dlg.onclick = (e) => { if (e.target === dlg) dlg.close(); };
@@ -157,9 +224,9 @@ window.AdsAccess = (() => {
     const b = el('button', { id: 'axb', type: 'button', title: 'Настройки' }); b.setAttribute('aria-label', 'Настройки');
     b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>';
     b.onclick = async () => {
-      say(''); inst.hidden = !install; const t = document.getElementById('usage')?.textContent.trim(); used.textContent = t ? 'Расход: ' + t : ''; used.hidden = !/\d/.test(t || '');
+      say(''); inst.hidden = !install; 
       open(); if (!dlg.open) dlg.showModal();
-      try { if (await rpc('is_owner') !== true) return; role.textContent = mail + ' · владелец'; accessItem.hidden = false; await load(); } catch (e) { fail(e); }
+      try { if (await rpc('is_owner') !== true) { accessItem.remove(); return; } role.textContent = mail + ' · владелец'; menu.firstChild.after(accessItem); await load(); } catch (e) { fail(e); }
     };
     document.body.append(dlg); place(b);
   };
