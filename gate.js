@@ -19,7 +19,8 @@
     })().finally(() => { ref = null; });
   }
   const MSG = { auth: '', forbidden: 'У этой почты нет доступа. Попроси Жусупа добавить тебя.', network: 'Нет связи с сервером. Проверь интернет и обнови страницу.', broken: 'Приложение не открылось. Обнови страницу.' };
-  function login(code) { $('gwait').hidden = true; $('gform').hidden = false; $('gmsg').textContent = MSG[code] ?? MSG.broken; $('gmail').value = S.get()?.email || ''; $('gother').hidden = code !== 'forbidden'; }
+  function login(code) { $('gwait').hidden = true; $('gform').hidden = false; $('gmsg').textContent = MSG[code] ?? MSG.broken; $('gmail').value = S.get()?.email || $('gmail').value; $('gother').hidden = code !== 'forbidden'; }
+  if ($('gforgot')) $('gforgot').onclick = () => { $('gmsg').textContent = 'Напиши владельцу доски: он даст новый пароль. Сменить его потом можно в настройках.'; };
   $('gother').onclick = () => { S.del(); location.reload(); };
   $('gform').onsubmit = async (e) => {
     e.preventDefault(); const b = $('ggo'); b.disabled = true; $('gmsg').textContent = '';
