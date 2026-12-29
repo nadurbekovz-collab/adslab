@@ -42,12 +42,12 @@ window.AdsAccess = (() => {
       ['Как скачать', 'PNG под креативом скачает один, «Скачать всё (ZIP)» справа вверху заберёт все сразу.']
     ],
     motion: [
-      ['Как сделать ролик', 'Нажми «Посмотреть на примере»: увидишь весь путь до готового ролика. Идеи по твоему креативу придумывает Claude, это делают в Motion внутри Claude.'],
-      ['За что платим', 'Ни за что: платный AI здесь выключен. Сборка, просмотр и скачивание бесплатные.'],
-      ['Чем «История» отличается от «Просто оживить»', '«История»: ночь, касание, появляется дом, в конце твой креатив. «Просто оживить»: прежний режим, где двигаются слои самой картинки.'],
-      ['Ролик не понравился', 'Нажми «Другая музыка» или «Другая идея». Или напиши словами, что не так, и нажми «Переделать».'],
-      ['В ролике ошибка в тексте', 'На шаге «Идея» открой «Проверь тексты с креатива» и исправь до сборки.'],
-      ['Видео не записывается', 'Открой Motion в Chrome на компьютере и не закрывай страницу, пока идёт запись.']
+      ['Как сделать ролик', 'Выбери готовый креатив и нажми «Сделать ролик». Claude посмотрит на картинку и придумает историю, приложение соберёт видео. Это занимает около минуты.'],
+      ['Что такое варианты', 'Из одного креатива получается четыре ролика: три истории и короткий дневной. Они собираются сами, переключаться между ними бесплатно.'],
+      ['Как сменить музыку', 'Нажми на мелодию под роликом. Видео не пересобирается, меняется только звук. Можно поставить и свою.'],
+      ['Ролик не понравился', 'Напиши под роликом, что изменить, и нажми «Придумать заново». Claude придумает другие истории, это стоит около 5 центов.'],
+      ['За что платим', 'Только за разбор картинки в Claude: около 5 центов за креатив. Сборка, варианты, музыка и скачивание бесплатные. Лимит на сутки виден слева внизу.'],
+      ['Где мои ролики', 'В разделе «Мои ролики». Они хранятся в этом браузере, последние двенадцать. Готовые видео лучше сразу скачивать.']
     ],
     finance: [
       ['Что показывает приложение', 'Деньги агентства: выручку, расходы и прибыль. Данные берёт из Google Таблицы ДДС.'],
@@ -115,8 +115,8 @@ window.AdsAccess = (() => {
     const inst = btn('Установить', async () => { const e = install; if (!e) return; install = null; inst.hidden = true; await e.prompt(); }, '');
     const extra = [];
     if (!alone) extra.push(fold('Добавить иконку на экран', el('div', {}, el('ol', {}, ...ways().map((t) => el('li', { textContent: t }))), inst)));
-    extra.push(fold('Приложение работает странно', el('div', {}, el('p', { textContent: 'Если что-то работает не так, сначала обнови: загрузится самая свежая версия.' + (app === 'motion' ? ' Незаписанный ролик пропадёт.' : '') }), el('div', { className: 'bt' }, btn('Обновить приложение', async () => {
-      if (app === 'motion' && !confirm('Обновить? Незаписанный ролик пропадёт.')) return;
+    extra.push(fold('Приложение работает странно', el('div', {}, el('p', { textContent: 'Если что-то работает не так, сначала обнови: загрузится самая свежая версия.' + (app === 'motion' ? ' Ролик, который сейчас собирается, пропадёт.' : '') }), el('div', { className: 'bt' }, btn('Обновить приложение', async () => {
+      if (app === 'motion' && document.getElementById('v2')?.hidden === false && !confirm('Обновить? Ролик ещё собирается и пропадёт.')) return;
       try { for (const r of await navigator.serviceWorker?.getRegistrations() || []) if (r.scope.startsWith(new URL('./', location.href).href)) await r.update(); } catch { /* не страшно, страница всё равно обновится */ }
       location.reload();
     })))));
@@ -200,11 +200,7 @@ window.AdsAccess = (() => {
     };
     const watch = (node, opt, fn) => node && new MutationObserver(fn).observe(node, opt), $id = (i) => document.getElementById(i);
     if (app === 'creatives') { const num = () => parseInt($id('count')?.textContent, 10) || 0; let was = num(); watch($id('count'), { childList: true, characterData: true, subtree: true }, () => { const n = num(); if (n > was) ping('Креатив готов. Всего готовых: ' + n + '.'); was = n; }); }
-    if (app === 'motion') {
-      for (const [i, t] of [['s2', 'Идеи готовы. Выбери историю.'], ['s4', 'Ролик собран. Можно смотреть.']]) watch($id(i), { attributes: true, attributeFilter: ['hidden'] }, () => { if (!$id(i).hidden) ping(t); });
-      watch($id('nErr'), { childList: true }, () => { if ($id('nErr').textContent) ping('Не получилось. Открой Motion, там написано, что случилось.'); });
-      watch($id('status'), { childList: true, characterData: true, subtree: true }, () => { const t = $id('status').textContent; if (/^(Готово|Видео готово|Сцены готовы)/.test(t)) ping(t.split('.')[0] + '.'); });
-    }
+    if (app === 'motion') addEventListener('motion:say', (e) => ping(e.detail));
     if (fin) setInterval(() => { const d = new Date(), day = d.toDateString(); if (noteOn() && d.getHours() >= +(saved(HK) || 18) && saved(NK + ':day') !== day && ping('Внеси операции за сегодня во вкладке «Ввод».', true)) keepIt(NK + ':day', day); }, 60000);
     const profile = el('section', {}, photoRow, mine, noBoard, noteBox);
 
@@ -230,7 +226,7 @@ window.AdsAccess = (() => {
     if (window.Vhod) menu.append(item('image', 'Фон входа', 'Поставить свою картинку', () => { open('Фон входа', bgPage); drawBg(); }));
     if (HELP[app]) menu.append(item('book', 'Справочник', 'Как пользоваться приложением', help));
     const cls = btn('×', () => dlg.close(), 'x bk'); cls.setAttribute('aria-label', 'Закрыть');
-    const dlg = el('dialog', { id: 'ax', className: fin || app === 'board' ? 'dark' : '' }, el('div', { className: 'in' }, el('div', { className: 'top' }, back, title, cls), msg, body));
+    const dlg = el('dialog', { id: 'ax', className: fin || app === 'board' || app === 'motion' ? 'dark' : '' }, el('div', { className: 'in' }, el('div', { className: 'top' }, back, title, cls), msg, body));
     dlg.setAttribute('aria-labelledby', 'axh'); dlg.onclick = (e) => { if (e.target === dlg) dlg.close(); };
     for (const t of ['keydown', 'paste', 'drop', 'dragover']) dlg.addEventListener(t, (e) => e.stopPropagation());
     const b = el('button', { id: 'axb', type: 'button', title: 'Настройки' }); b.setAttribute('aria-label', 'Настройки');
