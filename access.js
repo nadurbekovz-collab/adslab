@@ -151,7 +151,7 @@ window.AdsAccess = (() => {
     const load = async () => { const a = await people(); list.replaceChildren(...a.sort((x, y) => y[app] - x[app]).map(row)); };
     const keyBox = el('div', { className: 'ax-key', hidden: true });
     const showKey = (mailTo, password, who) => {
-      const text = `${label} AdsLAB${LINKS[app] ? ': ' + LINKS[app] : ''}\nПочта: ${mailTo}\nПароль: ${password}\nПароль потом смени: шестерёнка справа вверху, «Аккаунт».`, pre = el('pre', { textContent: text });
+      const text = `${label} AdsLAB${LINKS[app] ? ': ' + LINKS[app] : ''}\nПочта: ${mailTo}\nПароль: ${password}\n${app === 'motion' ? 'Скопируй это сообщение и нажми на экране входа «Вставить почту и пароль».\n' : ''}Пароль потом смени: шестерёнка справа вверху, «Аккаунт».`, pre = el('pre', { textContent: text });
       const copy = btn('Скопировать', async () => { try { await navigator.clipboard.writeText(text); say('Скопировано. Вставь в чат с человеком.'); } catch { getSelection().selectAllChildren(pre); say('Выделил текст. Скопируй его и отправь человеку.'); } }, '');
       keyBox.replaceChildren(el('div', { className: 'ax-nm', textContent: 'Отправь это: ' + (who || mailTo) }), pre, el('p', { textContent: 'Пароль виден один раз. Закроешь, и посмотреть его уже нельзя, только выдать новый.' }), el('div', { className: 'bt' }, copy, btn('Готово, отправил', () => { keyBox.hidden = true; keyBox.replaceChildren(); })));
       keyBox.hidden = false; keyBox.scrollIntoView({ block: 'nearest' });
@@ -164,7 +164,7 @@ window.AdsAccess = (() => {
       try {
         let key = '';
         try { await allow(m, true, n); } catch (x) { if (x.message !== 'no_account') throw x; key = await team('create', m, n); await allow(m, true, n); }
-        form.reset(); await load(); say(`Готово: доступ открыт (${n || m}).`); if (key) showKey(m, key, n);
+        form.reset(); await load(); say(`Готово: доступ открыт (${n || m}).${app === 'motion' ? ' Сколько ему можно в день, задай в «Лимиты и расход».' : ''}`); if (key) showKey(m, key, n);
       } catch (x) { fail(x); } finally { add.disabled = false; }
     };
     access.append(el('p', { textContent: `Кто может заходить в приложение «${label}». На другие приложения не влияет.` }), keyBox, fold('Добавить человека', form), list);
