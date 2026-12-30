@@ -107,3 +107,4 @@ nav .nset{display:flex;margin-top:auto}nav .nset .ni{--nc:#E3E6EA}header .rnd[da
 }
 @media(min-width:1600px){.body{margin-left:calc(248px + (100vw - 1408px)/4)}}
 .week button:disabled{opacity:.3}
+.hero .alt{margin-top:10px;padding:10px 14px;border-radius:16px;background:rgb(255 255 255/.62);line-height:19px}
