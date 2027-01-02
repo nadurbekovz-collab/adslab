@@ -30,7 +30,10 @@
     var t = await token(), r = await net(c.supa + '/rest/v1/app_keys?select=key&app=eq.' + encodeURIComponent(c.name), { cache: 'no-store', headers: { apikey: c.key, Authorization: 'Bearer ' + t } });
     if (r.status === 401) { del(); throw E('auth'); } if (!r.ok) throw E('network');
     var row = (await r.json())[0]; if (!row || !row.key) throw E('forbidden');
-    var f = await net(c.app); if (!f.ok) throw E('network');
+    var f = await net(c.app);
+    if (f.status === 404) { var fl = null; try { fl = sessionStorage.getItem('st:re'); sessionStorage.setItem('st:re', '1'); } catch (e) { fl = '1'; } if (!fl) { await net(location.pathname, { cache: 'reload' }); location.reload(); return new Promise(function () {}); } }
+    if (!f.ok) throw E('network');
+    try { sessionStorage.removeItem('st:re'); } catch (e) { /* приватный режим */ }
     var b = new Uint8Array(await f.arrayBuffer()), raw = new Uint8Array(row.key.match(/../g).map(function (h) { return parseInt(h, 16); })), A;
     try {
       var k = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
